@@ -13,17 +13,18 @@ An advanced BDFD ticket system built on **Components V2**, featuring support for
   - [2.1 Panel message](#21--panel-message)
   - [2.2 Response messages](#22--response-messages)
   - [2.3 Transcripts](#23--transcripts)
-  - [2.4 Staff roles](#24--staff-roles)
-  - [2.5 Preferences](#25--preferences)
-  - [2.6 Ticket limits](#26--ticket-limits)
-    - [2.6.1 Server limit](#261--server-limit)
-    - [2.6.2 User limit](#262--user-limit)
-    - [2.6.3 Department limit](#263--department-limit)
-  - [2.7 Ticket queue system](#27--ticket-queue-system)
-  - [2.8 Global form (questions on open)](#28--global-form-questions-on-open)
-  - [2.9 User blocking](#29--user-blocking)
-    - [2.9.1 Block user](#291--block-user)
-    - [2.9.2 Unblock user](#292--unblock-user)
+  - [2.4 Admin roles](#24--admin-roles)
+  - [2.5 Staff roles](#25--staff-roles)
+  - [2.6 Preferences](#26--preferences)
+  - [2.7 Ticket limits](#27--ticket-limits)
+    - [2.7.1 Server limit](#271--server-limit)
+    - [2.7.2 User limit](#272--user-limit)
+    - [2.7.3 Department limit](#273--department-limit)
+  - [2.8 Ticket queue system](#28--ticket-queue-system)
+  - [2.9 Global form (questions on open)](#29--global-form-questions-on-open)
+  - [2.10 User blocking](#210--user-blocking)
+    - [2.10.1 Block user](#2101--block-user)
+    - [2.10.2 Unblock user](#2102--unblock-user)
 - [3.0 Multiple departments](#30--multiple-departments)
   - [3.1 Department configuration](#31--department-configuration)
   - [3.2 Department style](#32--department-style)
@@ -92,11 +93,15 @@ Customize automated messages for each lifecycle event:
 
 Enables or configures transcript exports when closing/archiving a ticket. Transcripts are sent to both the configured **logs channel** and via **DM** to the user who opened the ticket.
 
-### 2.4 👔 Staff roles
+### 2.4 👑 Admin roles
+
+Configures the roles authorized to manage and configure the server's ticket systems (up to **5 roles**).
+
+### 2.5 👔 Staff roles
 
 Defines the roles with operational access to the system's tickets (up to **5 roles**).
 
-### 2.5 🔩 Preferences
+### 2.6 🔩 Preferences
 
 Adjusts general support rules:
 
@@ -104,39 +109,39 @@ Adjusts general support rules:
 - Enabling or disabling the ticket claim system
 - Permissions for who can close tickets
 
-### 2.6 📁 Ticket limits
+### 2.7 📁 Ticket limits
 
 Controls concurrent open tickets to prevent server clutter or user abuse.
 
-#### 2.6.1 📁 Server limit
+#### 2.7.1 📁 Server limit
 
 Sets the maximum number of open tickets allowed at once in the system. Once reached, no new channels can be opened until one is closed and deleted—unless the queue system is enabled, in which case the request waits in line.
 
-#### 2.6.2 📁 User limit
+#### 2.7.2 📁 User limit
 
 Limits how many open tickets a single user can keep across all departments in the system.
 
-#### 2.6.3 📁 Department limit
+#### 2.7.3 📁 Department limit
 
 Limits how many open tickets a user can have within a single department.
 
-### 2.7 📬 Ticket queue system
+### 2.8 📬 Ticket queue system
 
 Stores requests when the server's open-ticket cap is reached and opens them automatically as slots free up. Supports up to **30 queued tickets**.
 
-### 2.8 📚 Global form (questions on open)
+### 2.9 📚 Global form (questions on open)
 
 Configures questions asked before opening a ticket to gather context about the user's issue.
 
-### 2.9 🚫 User blocking
+### 2.10 🚫 User blocking
 
 Controls access to the ticket system to prevent spam, abuse, or misuse by specific users.
 
-#### 2.9.1 ⛔ Block user
+#### 2.10.1 ⛔ Block user
 
 Blocks a user from the system for a specified duration (for example, using `s`, `m`, `h`, or `d`) along with a reason. While the block is active, the user cannot open new tickets—ideal for moderating users who misuse the system.
 
-#### 2.9.2 ✅ Unblock user
+#### 2.10.2 ✅ Unblock user
 
 Lets you select a currently blocked user to remove the restriction immediately so they can open tickets again.
 
