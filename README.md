@@ -109,19 +109,19 @@ Adjusts general support rules:
 - Enabling or disabling the ticket claim system
 - Permissions for who can close tickets
 
-### 2.7 📁 Ticket limits
+### 2.7 🎫 Ticket limits
 
 Controls concurrent open tickets to prevent server clutter or user abuse.
 
-#### 2.7.1 📁 Server limit
+#### 2.7.1 🎫 Server limit
 
 Sets the maximum number of open tickets allowed at once in the system. Once reached, no new channels can be opened until one is closed and deleted—unless the queue system is enabled, in which case the request waits in line.
 
-#### 2.7.2 📁 User limit
+#### 2.7.2 🎫 User limit
 
 Limits how many open tickets a single user can keep across all departments in the system.
 
-#### 2.7.3 📁 Department limit
+#### 2.7.3 🎫 Department limit
 
 Limits how many open tickets a user can have within a single department.
 
