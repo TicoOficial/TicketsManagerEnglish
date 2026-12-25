@@ -224,5 +224,5 @@ Any modification made to the system's code, variables, structure, or internal co
 
 - **Developer:** [Tico#](https://discord.com/users/635160512832733185)
 - **API (Transcript):** [Edgajuman](https://discord.com/users/836623013641191464)
- - **Web:** [AkiomaeTeam](https://akiomae.xyz/)
+  - **Web:** [AkiomaeTeam](https://akiomae.xyz/)
 - **Tester:** [TwisSpark](https://discord.com/users/990122876411727882)
