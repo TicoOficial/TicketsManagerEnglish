@@ -38,6 +38,7 @@ An advanced BDFD ticket system built on **Components V2**, featuring support for
   - [4.2 Ticket name placeholders](#42--ticket-name-placeholders)
   - [4.3 Form placeholders](#43--form-placeholders)
 - [5.0 Important](#50--important)
+- [6.0 Credits](#60--credits)
 
 ---
 
@@ -109,19 +110,19 @@ Adjusts general support rules:
 - Enabling or disabling the ticket claim system
 - Permissions for who can close tickets
 
-### 2.7 🎫 Ticket limits
+### 2.7 📁 Ticket limits
 
 Controls concurrent open tickets to prevent server clutter or user abuse.
 
-#### 2.7.1 🎫 Server limit
+#### 2.7.1 📁 Server limit
 
 Sets the maximum number of open tickets allowed at once in the system. Once reached, no new channels can be opened until one is closed and deleted—unless the queue system is enabled, in which case the request waits in line.
 
-#### 2.7.2 🎫 User limit
+#### 2.7.2 📁 User limit
 
 Limits how many open tickets a single user can keep across all departments in the system.
 
-#### 2.7.3 🎫 Department limit
+#### 2.7.3 📁 Department limit
 
 Limits how many open tickets a user can have within a single department.
 
@@ -218,3 +219,9 @@ Injects submitted form questions and answers into the ticket welcome message:
 ## 5.0 ⚠️ IMPORTANT
 
 Any modification made to the system's code, variables, structure, or internal configuration will **automatically void your eligibility for support**.
+
+## 6.0 🙌 Credits
+
+- **Developer:** [Tico#](https://discord.com/users/635160512832733185)
+- **API (Transcript):** [Edgajuman](https://discord.com/users/836623013641191464)
+- **Tester:** [TwisSpark](https://discord.com/users/990122876411727882)
