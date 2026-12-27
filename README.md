@@ -38,7 +38,8 @@ An advanced BDFD ticket system built on **Components V2**, featuring support for
   - [4.2 Ticket name placeholders](#42--ticket-name-placeholders)
   - [4.3 Form placeholders](#43--form-placeholders)
 - [5.0 Important](#50--important)
-- [6.0 Credits](#60--credits)
+- [6.0 Support](#60--support)
+- [7.0 Credits](#70--credits)
 
 ---
 
@@ -232,7 +233,14 @@ Injects submitted form questions and answers into the ticket welcome message:
 
 Any modification made to the system's code, variables, structure, or internal configuration will **automatically void your eligibility for support**.
 
-## 6.0 🙌 Credits
+## 6.0 💬 Support
+
+If you need help with the system or with BDFD in general, you can join either of the following Discord servers:
+
+- **Official Server (TicoBDFD | Soporte):** https://discord.gg/YyAKWUXKtH
+- **The BDS World Server (BDFD support):** https://discord.gg/xxAuBcRDy6
+
+## 7.0 🙌 Credits
 
 - **Developer:** [Tico#](https://discord.com/users/635160512832733185)
 - **API (Transcript):** [Edgajuman](https://discord.com/users/836623013641191464)
