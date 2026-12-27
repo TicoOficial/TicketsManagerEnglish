@@ -52,6 +52,18 @@ To get the entire system up and running, you only need to create **one variable*
 
 The system automatically handles everything else 😉.
 
+### Main Commands
+
+| Command | Description |
+| :--- | :--- |
+| `<yourBotPrefix>ticket-config` | Opens the main menu to start configuring the ticket systems |
+| `<yourBotPrefix>ticket-panel` | Activates / publishes the ticket panel |
+| `<yourBotPrefix>ticket-stats` | Displays the system's ticket support statistics |
+| `<yourBotPrefix>ticket-staff` | Displays the support statistics for a staff member |
+| `<yourBotPrefix>ticket-blocked` | Blocks or unblocks users from the ticket system |
+
+> **Note:** These sub-prefixes (`ticket-config`, `ticket-panel`, `ticket-stats`, `ticket-staff`, and `ticket-blocked`) can be easily edited in the code.
+
 ---
 
 ## 1.0 📍 Multiple ticket systems
