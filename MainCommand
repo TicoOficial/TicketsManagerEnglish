@@ -1,0 +1,289 @@
+$nomention
+$c[PREFIX: your bot's prefix]
+
+$c[============================]
+$c[CUSTOMIZABLE PREFIXES]
+$c[============================]
+
+
+$var[prefix_ticketConfig;ticket-config]
+$var[prefix_ticketPanel;ticket-panel]
+$var[prefix_stats;ticket-stats]
+$var[prefix_statsStaff;ticket-staff]
+$var[prefix_blockedUser;ticket-blocked]
+
+
+$onlyIf[$checkContains[$message[1];$var[prefix_ticketPanel];$var[prefix_stats];$var[prefix_statsStaff];$var[prefix_blockedUser];$var[prefix_ticketConfig]]==true;]
+
+
+$c[============================]
+$c[GET TICKET SYSTEM ID]
+$c[============================]
+
+
+$if[$checkContains[$message[1];$var[prefix_ticketPanel];$var[prefix_stats];$var[prefix_statsStaff];$var[prefix_blockedUser]]==true]
+$if[$message[2]==]
+$addContainer[error;ff0000]
+$addTextDisplay[## ❌ Invalid format
+**Use:**
+`$commandTrigger$message[1] <systemId/systemName>`;error]
+$stop
+$endif
+$if[$and[$message[1]==$var[prefix_statsStaff];$mentioned[1]==]==true]
+$addContainer[error;ff0000]
+$addTextDisplay[## ❌ Invalid format
+**Use:**
+`$commandTrigger$message[1] <systemId/systemName> <@user>`;error]
+$stop
+$endif
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$getServerVar[ticketsManagerBytico.oficial;$guildID]]]
+$if[$isInteger[$message[2]]==false]
+$var[name;$trimSpace[$replaceText[$message;$message[<];;-1]]]
+$var[tico;0]
+$eval[$repeatMessage[$jsonArrayCount[stId];
+$$c[]jsonParse[$$c[]getUserVar[ticketsManagerBytico.oficial\;$$c[]botID\;$$c[]getServerVar[ticketsManagerBytico.oficial\;$$c[]guildID\]\]\]
+$$c[]var[idSystem\;$$c[]json[stId\;$$c[]var[tico\]\]\]
+$$c[]jsonParse[$$c[]getUserVar[ticketsManagerBytico.oficial\;$$c[]botID\;$$c[]json[stId\;$$c[]var[tico\]\]\]\]
+
+$$c[]if[$$c[]toLowercase[$$c[]json[systemName\]\]==$$c[]toLowercase[$$c[]var[name\]\]\]
+$$c[]stop
+$$c[]else
+$$c[]var[idSystem\;\]
+$$c[]endif
+
+$$c[]var[tico\;$$c[]sum[$$c[]var[tico\]\;1\]\]
+]]
+$if[$var[idSystem]==]
+$addContainer[error;ff0000]
+$addTextDisplay[**❌ A ticket system with the name "$var[name]" does not exist**;error]
+$stop
+$endif
+$else
+$if[$or[$message[2]>$jsonArrayCount[stId];$message[2]<1]==true]
+$addContainer[error;ff0000]
+$addTextDisplay[**❌ A ticket system with the ID "$message[2]" does not exist**;error]
+$stop
+$endif
+$var[id;$sub[$message[2];1]]
+$var[idSystem;$json[stId;$var[id]]]
+$endif
+$endif $c[END IF $checkContains[$message[1];$var[prefix_ticketConfig]]==false]
+
+
+$c[============================]
+$c[DETECT IF IT IS ADMIN OR HAS ROLES TO CONFIGURE THE SYSTEM OR STAFF ROLES TO BLOCK/UNBLOCK USERS]
+$c[============================]
+
+
+$if[$message[1]!=$var[prefix_ticketConfig]]
+$if[$checkContains[$message[1];$var[prefix_stats];$var[prefix_statsStaff];$var[prefix_ticketPanel]]==true]
+
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idSystem]]]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$json[configG]]]
+
+$var[roleAdmin;$replaceText[$replaceText[$replaceText[$replaceText[$json[roleAdmin];";;-1];[;;-1];\];;-1];,;\;;-1]]
+
+$try
+$var[isAdmin;$hasAnyRole[$guildID;$authorID;$unescape[$var[roleAdmin]]]]
+$catch
+$endtry
+
+$onlyIf[$or[$var[isAdmin]==true;$isAdmin[$authorID]==true]==true;]
+
+$else
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idSystem]]]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$json[configG]]]
+
+$var[roleStaff;$replaceText[$replaceText[$replaceText[$replaceText[$json[roleStaff];";;-1];[;;-1];\];;-1];,;\;;-1]]
+
+$try
+$var[isStaff;$hasAnyRole[$guildID;$authorID;$unescape[$var[roleStaff]]]]
+$catch
+$addContainer[error;ff0000]
+$addTextDisplay[❌ For security an administrator must first configure staff roles;error]
+$stop
+$endtry
+
+$onlyIf[$var[isStaff]==true;]
+
+$endif
+$else
+$onlyAdmin[]
+$endif
+
+
+$c[============================]
+$c[ACTIVE SYSTEMS SCREEN, CREATE SYSTEM, DELETE SYSTEM]
+$c[============================]
+
+
+$if[$message[1]==$var[prefix_ticketConfig]]
+
+$var[systemsCount;0]
+$if[$getServerVar[ticketsManagerBytico.oficial;$guildID]!=]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$getServerVar[ticketsManagerBytico.oficial;$guildID]]]
+
+$var[systemsCount;$jsonArrayCount[stId]]
+
+$var[tico;0]
+$eval[$repeatMessage[$var[systemsCount];
+$$c[]jsonParse[$$c[]getUserVar[ticketsManagerBytico.oficial\;$$c[]botID\;$$c[]getServerVar[ticketsManagerBytico.oficial\;$$c[]guildID\]\]\]
+
+$$c[]var[id\;$$c[]json[stId\;$$c[]var[tico\]\]\]
+
+$$c[]jsonParse[$$c[]getUserVar[ticketsManagerBytico.oficial\;$$c[]botID\;$$c[]var[id\]\]\]
+
+$$c[]var[systems\;$$c[]var[systems\]
+`ID: $$c[]sum[$$c[]var[tico\]\;1\]`
+**Name:** $$c[]json[systemName\]\]
+
+$$c[]var[tico\;$$c[]sum[$$c[]var[tico\]\;1\]\]
+]]
+$endif
+$if[$var[systems]==]
+$var[systems;There are no ticket systems]
+$endif
+$addContainer[tmV1AdmSystems-createTicket;6e00ff]
+$addTextDisplay[## 📌 Ticket systems administration;tmV1AdmSystems-createTicket]
+$addTextDisplay[**Server ticket systems: $var[systemsCount]/5**;tmV1AdmSystems-createTicket]
+
+$addTextDisplay[$trimSpace[$var[systems]];tmV1AdmSystems-createTicket]
+$addSeparator[true;small;tmV1AdmSystems-createTicket]
+$addTextDisplay[-# **Documentation:** [TicketsManager\](https://github.com/TicoOficial/TicketsManager);tmV1AdmSystems-createTicket]
+$addSeparator[true;small;tmV1AdmSystems-createTicket]
+
+$if[$var[systemsCount]>0]
+$addActionRow[tmV1AdmSystems-configSystemTicket;tmV1AdmSystems-createTicket]
+$addStringSelect[tmV1AdmSystems-menuConfigSystemTicket-$authorID;⚙️ Configure Ticket system;1;1;;tmV1AdmSystems-configSystemTicket]
+
+$var[tico;0]
+$eval[$repeatMessage[$var[systemsCount];
+
+$$c[]jsonParse[$$c[]getUserVar[ticketsManagerBytico.oficial\;$$c[]botID\;$$c[]getServerVar[ticketsManagerBytico.oficial\;$$c[]guildID\]\]\]
+
+$$c[]var[id\;$$c[]json[stId\;$$c[]var[tico\]\]\]
+
+$$c[]jsonParse[$$c[]getUserVar[ticketsManagerBytico.oficial\;$$c[]botID\;$$c[]var[id\]\]\]
+
+$$c[]addStringSelectOption[$$c[]json[systemName\]\;$$c[]sum[$$c[]var[tico\]\;1\]-$$c[]var[id\]\;\;\;\;tmV1AdmSystems-menuConfigSystemTicket-$$c[]authorID\]
+
+
+$$c[]var[tico\;$$c[]sum[$$c[]var[tico\]\;1\]\]
+]]
+
+$endif
+
+$addActionRow[tmV1AdmSystems-actionCreateTicket;tmV1AdmSystems-createTicket]
+$addButtonCV2[tmV1AdmSystems-btnCreateSystemTicket-$authorID;Create new system;secondary;$if[$var[systemsCount]>4]true$elsefalse$endif;;tmV1AdmSystems-actionCreateTicket]
+$addButtonCV2[tmV1AdmSystems-btnDeleteSystemTicket-$authorID;Delete System;danger;$if[$var[systemsCount]<1]true$elsefalse$endif;;tmV1AdmSystems-actionCreateTicket]
+
+
+$c[============================]
+$c[TICKET SYSTEM ACTIVATION]
+$c[============================]
+
+
+$elseif[$message[1]==$var[prefix_ticketPanel]]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idSystem]]]
+
+$if[$jsonArrayCount[depts]<1]
+$addContainer[error;ff0000]
+$addTextDisplay[❌ You have not created any ticket panel yet;error]
+$stop
+$endif
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$json[configG]]]
+$if[$channelExists[$json[categoryG]]==false]
+$addContainer[error;ff0000]
+$addTextDisplay[❌ You have not configured the main category yet;error]
+$stop
+$endif
+$if[$jsonArrayCount[roleStaff]<1]
+$addContainer[error;ff0000]
+$addTextDisplay[❌ You have not configured any staff role yet;error]
+$stop
+$endif
+
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idSystem]]]
+
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$json[configG]]]
+
+$addContainer[ticketContainer;$replaceText[$replaceText[$checkCondition[$json[msgPanel;color]!=];true;$json[msgPanel;color];-1];false;6e00ff;-1]]
+$addTextDisplay[$replaceText[$replaceText[$checkCondition[$json[msgPanel;text]!=];true;$json[msgPanel;text];-1];false;Open ticket according to what you need;-1];ticketContainer]
+$addActionRow[meuTicket;ticketContainer]
+$addStringSelect[tmAction-newTicket;$json[msgPanel;textMenu];0;1;no;meuTicket]
+
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idSystem]]]
+
+$var[loop;$cropText[$repeatMessage[4;$repeatMessage[3;t]];$jsonArrayCount[depts];]]
+$var[tico;0]
+$eval[$replaceText[$var[loop];t;
+$$c[]jsonParse[$$c[]getUserVar[ticketsManagerBytico.oficial\;$$c[]botID\;$$c[]var[idSystem\]\]\]
+$$c[]var[idDept\;$$c[]json[depts\;$$c[]var[tico\]\]\]
+
+$$c[]jsonParse[$$c[]getUserVar[ticketsManagerBytico.oficial\;$$c[]botID\;$$c[]var[idDept\]\]\]
+
+$$c[]addStringSelectOption[$$c[]json[deptName\]\;$$c[]var[idSystem\]-$$c[]var[tico\]-$$c[]var[idDept\]\;$$c[]json[deptDescription\]\;$$c[]json[deptIcon\]\;no\;tmAction-newTicket\]
+
+$$c[]var[tico\;$$c[]sum[$$c[]var[tico\]\;1\]\]
+;-1]]
+
+
+$c[============================]
+$c[TICKET SYSTEM STATISTICS]
+$c[============================]
+
+
+$elseif[$message[1]==$var[prefix_stats]]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idSystem]]]
+
+$if[$jsonExists[reviewAttention]==false]
+$jsonSetJSON[reviewAttention;{"good":"0","regular":"0","bad":"0","total":"0"}]
+$endif
+
+$addContainer[stats;6e00ff]
+$addTextDisplay[## 🌟 Attention statistics;stats]
+$addTextDisplay[
+**Good:** $progressBar[$json[reviewAttention;good];$replaceText[$replaceText[$checkCondition[$json[reviewAttention;total]>0];true;$json[reviewAttention;total];-1];false;1;-1];10;🟨;⬛] `$replaceText[$replaceText[$checkCondition[$calculate[($json[reviewAttention;good]/$json[reviewAttention;total])*100]>0];true;$calculate[($json[reviewAttention;good]/$json[reviewAttention;total])*100];-1];false;0;-1]%`
+**Regular:** $progressBar[$json[reviewAttention;regular];$replaceText[$replaceText[$checkCondition[$json[reviewAttention;total]>0];true;$json[reviewAttention;total];-1];false;1;-1];10;🟦;⬛] `$replaceText[$replaceText[$checkCondition[$calculate[($json[reviewAttention;regular]/$json[reviewAttention;total])*100]>0];true;$calculate[($json[reviewAttention;regular]/$json[reviewAttention;total])*100];-1];false;0;-1]%`
+**Bad:** $progressBar[$json[reviewAttention;bad];$replaceText[$replaceText[$checkCondition[$json[reviewAttention;total]>0];true;$json[reviewAttention;total];-1];false;1;-1];10;🟥;⬛] `$replaceText[$replaceText[$checkCondition[$calculate[($json[reviewAttention;bad]/$json[reviewAttention;total])*100]>0];true;$calculate[($json[reviewAttention;bad]/$json[reviewAttention;total])*100];-1];false;0;-1]%`
+;stats]
+
+$elseif[$message[1]==$var[prefix_statsStaff]]
+$try
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$authorID;$var[idSystem]]]
+$catch
+$jsonParse[{}]
+$endtry
+$if[$jsonExists[reviewAttention]==false]
+$jsonSetJSON[reviewAttention;{"good":"0","regular":"0","bad":"0","total":"0"}]
+$endif
+
+$addContainer[stats;6e00ff]
+$addTextDisplay[## 🌟 Attention statistics
+
+**👔 Staff:** <@$mentioned[1]>;stats]
+$addTextDisplay[
+**Good:** $progressBar[$json[reviewAttention;good];$replaceText[$replaceText[$checkCondition[$json[reviewAttention;total]>0];true;$json[reviewAttention;total];-1];false;1;-1];10;🟨;⬛] `$replaceText[$replaceText[$checkCondition[$calculate[($json[reviewAttention;good]/$json[reviewAttention;total])*100]>0];true;$calculate[($json[reviewAttention;good]/$json[reviewAttention;total])*100];-1];false;0;-1]%`
+**Regular:** $progressBar[$json[reviewAttention;regular];$replaceText[$replaceText[$checkCondition[$json[reviewAttention;total]>0];true;$json[reviewAttention;total];-1];false;1;-1];10;🟦;⬛] `$replaceText[$replaceText[$checkCondition[$calculate[($json[reviewAttention;regular]/$json[reviewAttention;total])*100]>0];true;$calculate[($json[reviewAttention;regular]/$json[reviewAttention;total])*100];-1];false;0;-1]%`
+**Bad:** $progressBar[$json[reviewAttention;bad];$replaceText[$replaceText[$checkCondition[$json[reviewAttention;total]>0];true;$json[reviewAttention;total];-1];false;1;-1];10;🟥;⬛] `$replaceText[$replaceText[$checkCondition[$calculate[($json[reviewAttention;bad]/$json[reviewAttention;total])*100]>0];true;$calculate[($json[reviewAttention;bad]/$json[reviewAttention;total])*100];-1];false;0;-1]%`
+;stats]
+
+
+$c[============================]
+$c[BLOCK USER FROM TICKET SYSTEM]
+$c[============================]
+
+
+$elseif[$message[1]==$var[prefix_blockedUser]]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idSystem]]]
+
+$addContainer[blockedUsers;6e00ff]
+$addTextDisplay[**🚫 User blocking panel**
+
+Blocked users: `$replaceText[$replaceText[$checkCondition[$json[blockedCount]!=];true;$json[blockedCount];-1];false;0;-1]`;blockedUsers]
+$addSeparator[true;small;blockedUsers]
+$addActionRow[blockedPanel;blockedUsers]
+$addButtonCV2[tmAction-blockedModal-bytico.oficial-$var[idSystem];Block user;secondary;false;🚫;blockedPanel]
+$addButtonCV2[tmAction-unBlockedModal-bytico.oficial-$var[idSystem];Unblock user;secondary;false;⛔;blockedPanel]
+
+$endif $c[END IF $message[1]==$var[prefix_ticketConfig]]
