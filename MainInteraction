@@ -1,5 +1,5 @@
 $nomention
-$c[PREFIX: $onInteractionPrefix[tmV1AdmSystems]]
+$c[PREFIX: $onInteractionPrefix[tmV1AdmSystems] ]
 $onlyIf[$checkContains[$customID;$authorID]==true;]
 $textSplit[$customID;-]
 $if[$splitText[2]==btnCreateSystemTicket]
