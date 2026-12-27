@@ -1,5 +1,5 @@
 $nomention
-$c[PREFIX: $onInteractionPrefix[tkmConfig]]
+$c[PREFIX: $onInteractionPrefix[tkmConfig] ]
 $onlyIf[$checkContains[$customID;$authorID]==true;]
 $textSplit[$customID;-]
 $var[configOption;$splitText[3]]
