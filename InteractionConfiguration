@@ -1,0 +1,667 @@
+$nomention
+$c[PREFIX: $onInteractionPrefix[tkmConfig]]
+$onlyIf[$checkContains[$customID;$authorID]==true;]
+$textSplit[$customID;-]
+$var[configOption;$splitText[3]]
+$var[idSystem;$splitText[4]]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idSystem]]]
+$var[idConfigG;$json[configG]]
+$var[idPreferences;$json[preferences]]
+$var[idMsgG;$json[msgG]]
+
+$if[$message==configdeptActu]
+$var[idDept;$splitText[5]]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idDept]]]
+$responseMode[edit]
+$addContainer[configDept;6e00ff]
+$addTextDisplay[## 🏷️ Configure ticket department;configDept]
+$addTextDisplay[Configure this department to your liking;configDept]
+$addCollapsible[style;configDept]
+$addCollapsibleItem[displayStyle;🔖 Style;style;Icon, name, description;no]
+$addTextDisplay[
+**🏷️ Icon of the department:** $json[deptIcon]
+**✏️ Name of the department:** $json[deptName]
+**📝 Description of the department:** $json[deptDescription];displayStyle]
+$addCollapsible[configG;configDept]
+$addCollapsibleItem[displayConfigG;🗃️ General configuration;configG;Category and logs channel of the department;no]
+$addTextDisplay[
+**📂 Category of this department:** $replaceText[$replaceText[$checkCondition[$json[categoryDept]!=];true;<#$json[categoryDept]>;-1];false;❌;-1]
+**✉️ Logs channel of this department:** $replaceText[$replaceText[$checkCondition[$json[channelLogsDept]!=];true;<#$json[channelLogsDept]>;-1];false;❌;-1];displayConfigG]
+$addCollapsible[functionsFeatures;configDept]
+$addCollapsibleItem[displayFunctionsFeatures;⚙️ Additional features;functionsFeatures;Allowed roles, form;no]
+$addTextDisplay[
+**🔧 Allowed roles?:** $replaceText[$replaceText[$checkCondition[$jsonArrayCount[allowedRole]>0];true;✅ ($jsonArrayCount[allowedRole]);-1];false;❌;-1]
+**📚 Questions when opening ticket?:** $replaceText[$replaceText[$checkCondition[$jsonArrayCount[formQuestionD]>0];true;✅ ($jsonArrayCount[formQuestionD]);-1];false;❌;-1];displayFunctionsFeatures]
+$addSeparator[true;small;configDept]
+$addActionRow[actionMenu;configDept]
+$addStringSelect[tkmConfig-bytico.oficial-menuConfigDept-$var[idSystem]-$var[idDept]-$authorID;⚙️ Configure this department;1;1;;actionMenu]
+$addStringSelectOption[Update data;configdeptActu;Updates the message with the new data;🔄;no;tkmConfig-bytico.oficial-menuConfigDept-$var[idSystem]-$var[idDept]-$authorID]
+$addStringSelectOption[Visual style;deptStyle;Edits the icon, name and description of this ticket panel;🔖;no;tkmConfig-bytico.oficial-menuConfigDept-$var[idSystem]-$var[idDept]-$authorID]
+$addStringSelectOption[Department configuration;deptConfig;Configures a category and/or logs channel in this dept;🗃️;no;tkmConfig-bytico.oficial-menuConfigDept-$var[idSystem]-$var[idDept]-$authorID]
+$addStringSelectOption[Welcome message;deptMsgB;
+Configures a message when opening ticket in this dept;👋;no;tkmConfig-bytico.oficial-menuConfigDept-$var[idSystem]-$var[idDept]-$authorID]
+$addStringSelectOption[Allowed roles;deptAllowedRole;Roles that will only be able to open ticket in this panel;🔧;no;tkmConfig-bytico.oficial-menuConfigDept-$var[idSystem]-$var[idDept]-$authorID]
+$addStringSelectOption[Questions when opening ticket;deptFormQuestionD;Adds, edits, deletes questions when opening ticket in this dept;📚;no;tkmConfig-bytico.oficial-menuConfigDept-$var[idSystem]-$var[idDept]-$authorID]
+$addStringSelectOption[Delete;deptDelete;Deletes this dept from the ticket system;🗑️;no;tkmConfig-bytico.oficial-menuConfigDept-$var[idSystem]-$var[idDept]-$authorID]
+$stop
+$endif
+
+
+$c[============================]
+$c[MODAL CONFIGURATION OF THE PANEL]
+$c[============================]
+
+
+$if[$var[configOption]==menuConfigDept]
+$var[idDept;$splitText[5]]
+$if[$checkContains[$json[depts];$var[idDept]]==false]
+$sendMessage[❌ THIS PANEL NO LONGER EXISTS]
+$stop
+$endif
+$newModal[tkmConfig-$authorID-config$message-$var[idSystem]-$var[idDept];Configuring Dept]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idDept]]]
+$var[option;$message]
+$if[$var[option]==deptStyle]
+$addTextDisplay[**🏷️ Configuring visual style of the department**]
+$addTextInput[deptIcon;short;ℹ️ Emoji of the dept;1;100;no;$json[deptIcon];Example: $json[deptIcon];]
+$addTextInput[deptName;short;🪪 Name of the dept;1;100;no;$json[deptName];Example: Support;]
+$addTextInput[deptDescription;paragraph;📝 Description of the dept;1;100;no;$json[deptDescription];Example: Open ticket here to solcitar help;]
+$elseif[$var[option]==deptConfig]
+$addTextDisplay[**🗃️ Configuring category and logs channel of this department**]
+$addLabel[labelCategory;📂 Select a category;💡: The tickets of this dept, will be opened in this category]
+$addChannelSelect[menuCategory;Server categories;0;1;no;labelCategory;category]
+$addLabel[labelChannelLogs;✉️ Select a channel;💡: The logs of this dept will be sent in this channel]
+$addChannelSelect[menuChannelLogs;Server channels;0;1;no;labelChannelLogs;text]
+
+$elseif[$var[option]==deptMsgB]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idDept]]]
+$addTextDisplay[**👋 Configuring welcome message of the department**]
+$addTextInput[text;paragraph;Text of the message;1;1000;no;$json[msgB;text];Example: {owner_ticket.mention} Shortly the staff will attend you {staff.mention};]
+$addLabel[labelColor;Color of the message;]
+$addColorPicker[color;labelColor;no;$json[msgB;color]]
+
+$elseif[$var[option]==deptAllowedRole]
+$addTextDisplay[**🔧 Configuring roles that will be able to that will only be able to open ticket in this panel**]
+
+$addLabel[labelAllwedRole;✅ Add a new role;💡: Role necessary to open ticket in this panel]
+$addRoleSelect[menuAllowedRole;Server roles;0;1;;labelAllwedRole]
+
+$if[$jsonArrayCount[allowedRole]>0]
+$addLabel[labelRemoveAllowedRole;⛔ Remove an added role;💡: Remove a role that you have added]
+
+$addStringSelect[menuRemoveAllowedRole;Added roles;0;1;no;labelRemoveAllowedRole]
+$var[tico;0]
+$eval[$repeatMessage[$jsonArrayCount[allowedRole];
+$$c[]addStringSelectOption[$$c[]roleName[$$c[]json[allowedRole\;$$c[]var[tico\]\]\]\;$$c[]var[tico\]\;Tap to remove this role\;\;no\;menuRemoveAllowedRole\]
+
+$$c[]var[tico\;$$c[]sum[$$c[]var[tico\]\;1\]\]
+]]
+$else
+$addTextDisplay[-# ⛔ There are no roles to remove]
+$endif
+
+$elseif[$var[option]==deptFormQuestionD]
+$addTextDisplay[**📚 Configuring the questions when opening ticket in this dept**]
+$addLabel[labelForm;📌 Select a question or action;]
+$addStringSelect[menuForm;Questions and actions;1;1;;labelForm]
+$addStringSelectOption[Add new question;newQuestion;Creates a new question;✅;;menuForm]
+
+$var[tico;0]
+$eval[$repeatMessage[$jsonArrayCount[formQuestionD];
+$$c[]addStringSelectOption[$$c[]json[formQuestionD\;$$c[]var[tico\]\;question\]\;editQuestion-$$c[]var[tico\]\;Tap to edit or delete this question\;❓\;\;menuForm\]
+
+$$c[]var[tico\;$$c[]sum[$$c[]var[tico\]\;1\]\]
+]]
+
+$addStringSelectOption[Delete all questions;clearQuestions;Clears the entire form;🗑️;;menuForm]
+
+$addTextInput[question;paragraph;✏️ Text of the question;5;45;no;;Example: For what reason does it open ticket?;💡: Leave it empty if you are going to delete the selected question or delete all]
+
+$addLabel[labelStyle;🔖 Select the answer style;]
+$addStringSelect[menuStyle;Answer style of the question;0;1;;labelStyle]
+$addStringSelectOption[Short answer;short; Short line;✒️;;menuStyle]
+$addStringSelectOption[Long answer;paragraph;Long paragraph;📝;;menuStyle]
+
+$addLabel[labelDeleteQuestion;🗑️ Delete selected question;💡: Check only if you want to delete it instead of editing its text]
+$addCheckbox[deleteQuestion;false;labelDeleteQuestion]
+
+$elseif[$var[option]==deptDelete]
+$addTextDisplay[**🗑️ Deleting ticket panel**]
+$addLabel[labelDeletDept;Are you sure you want to Delete this dept?;💡: This will delete the dept and all its configuration]
+$addCheckbox[deleteDept;false;labelDeletDept]
+
+$endif $c[END IF ==deptStyle]
+$stop
+$endif $c[FIN IF ==modalDeptConfig]
+
+
+$c[============================]
+$c[DEPT CONFIGURATION (SAVE DATA)]
+$c[============================]
+$defer
+$ephemeral
+$responseMode[reply]
+
+
+$if[$checkContains[$var[configOption];configdept]==true]
+$var[idDeptSystem;$splitText[5]]
+$var[dataDept;$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idDeptSystem]]]
+$jsonParse[$var[dataDept]]
+
+$if[$var[configOption]==configdeptStyle]
+
+$try
+$async[reaction]
+$addReactions[$input[deptIcon]]
+$endasync
+$await[reaction]
+$clearReactions[$channelID;$messageID;!all]
+$catch
+$ephemeral
+$addContainer[error;ff0000]
+$addTextDisplay[❌ The Icon has to be an emoji;error]
+$stop
+$endtry
+
+$jsonSetString[deptIcon;$replaceText[$replaceText[$checkCondition[$input[deptIcon]!=];true;$input[deptIcon];-1];false;$json[deptIcon];-1]]
+
+$jsonSetString[deptName;$replaceText[$replaceText[$checkCondition[$input[deptName]!=];true;$input[deptName];-1];false;$json[deptName];-1]]
+
+$jsonSetString[deptDescription;$replaceText[$replaceText[$checkCondition[$input[deptDescription]!=];true;$input[deptDescription];-1];false;$json[deptDescription];-1]]
+$addContainer[success;00ff00]
+$addTextDisplay[🏷️ Style of the department configured correctly;success]
+
+$elseif[$var[configOption]==configdeptConfig]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$splitText[4]]]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$json[configG]]]
+$var[roleStaff;$trimSpace[$replaceText[$replaceText[$json[roleStaff];[;;-1];\];;-1]]]
+
+$jsonParse[$var[dataDept]]
+
+$var[idCategoryDept;$inputValues[menuCategory;,]]
+$var[idChannelLogsDept;$inputValues[menuChannelLogs;,]]
+
+$if[$var[idCategoryDept]!=]
+$jsonSetString[categoryDept;$var[idCategoryDept]]
+
+$editChannelPerms[$var[idCategoryDept];$guildID;+attachfiles;+readmessagehistory;+sendmessages;-readmessages]
+
+$textSplit[$var[roleStaff];, ]
+$var[tico;1]
+$eval[$repeatMessage[$getTextSplitLength;
+$$c[]editChannelPerms[$$c[]var[idCategoryDept\]\;$$c[]splitText[$$c[]var[tico\]\]\;+readmessages\]
+$$c[]var[tico\;$$c[]sum[$$c[]var[tico\]\;1\]\]
+]]
+$endif
+
+$jsonSetString[channelLogsDept;$replaceText[$replaceText[$checkCondition[$var[idChannelLogsDept]!=];true;$var[idChannelLogsDept];-1];false;$json[channelLogsDept];-1]]
+$addContainer[success;00ff00]
+$addTextDisplay[🗃️ Department configured correctly;success]
+
+$elseif[$var[configOption]==configdeptMsgB]
+
+$jsonSetString[msgB;text;$replaceText[$replaceText[$checkCondition[$input[text]!=];true;$input[text];-1];false;$json[msgB;text];-1]]
+
+$jsonSetString[msgB;color;$replaceText[$replaceText[$checkCondition[$input[color]!=];true;$input[color];-1];false;$json[msgB;color];-1]]
+$addContainer[success;00ff00]
+$addTextDisplay[📝 Welcome message configured correctly;success]
+
+$elseif[$var[configOption]==configdeptAllowedRole]
+
+$c[ADD ALLOWED ROLE]
+$var[idRoleAdd;$inputValues[menuAllowedRole;,]]
+
+$if[$jsonArrayCount[allowedRole]>4]
+$addContainer[error;ff0000]
+$addTextDisplay[❌ Limit roles reached **5/5**;error]
+$stop
+$endif
+$if[$jsonArrayIndex[allowedRole;$var[idRoleAdd]]!=-1]
+$addContainer[error;ff0000]
+$addTextDisplay[❌ The role <@&$var[idRoleAdd]> is already configured;error]
+$stop
+$endif
+
+$if[$var[idRoleAdd]!=]
+$jsonArrayAppend[allowedRole;systemBytico.oficial]
+$jsonSetString[allowedRole;$sub[$jsonArrayCount[allowedRole];1];$var[idRoleAdd]]
+$endif
+
+$c[REMOVE ALLOWED ROLE]
+
+$var[idRoleRemove;$inputValues[menuRemoveAllowedRole;,]]
+$if[$var[idRoleRemove]!=]
+$jsonUnset[allowedRole;$var[idRoleRemove]]
+$endif
+$addContainer[success;00ff00]
+$addTextDisplay[🔧 The allowed roles were configured correctly;success]
+
+$elseif[$var[configOption]==configdeptFormQuestionD]
+$var[idDeptSystem;$splitText[5]]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idDeptSystem]]]
+
+$var[action;$inputValues[menuForm;,]]
+$textSplit[$var[action];-]
+$if[$var[action]==clearQuestions]
+$jsonArray[formQuestionD]
+$addContainer[success;00ff00]
+$addTextDisplay[✅ The form has been cleared correctly;success]
+
+$elseif[$and[$splitText[1]==editQuestion;$input[deleteQuestion]==true]==true]
+$jsonUnset[formQuestionD;$splitText[2]]
+$addContainer[success;00ff00]
+$addTextDisplay[🗑️ The selected question was deleted correctly;success]
+
+$elseif[$and[$splitText[1]==editQuestion;$input[question]==]==true]
+$addContainer[error;ff0000]
+$addTextDisplay[❌ The question could not be edited because it is empty;error]
+
+$elseif[$and[$splitText[1]==editQuestion;$input[question]!=]==true]
+$var[questionStyle;$replaceText[$replaceText[$checkCondition[$inputValues[menuStyle;,]==];true;short;-1];false;$inputValues[menuStyle;,];-1]]
+$jsonSetString[formQuestionD;$splitText[2];question;$input[question]]
+$jsonSetString[formQuestionD;$splitText[2];style;$var[questionStyle]]
+$addContainer[success;00ff00]
+$addTextDisplay[✏️ The question was edited correctly;success]
+
+$elseif[$and[$var[action]==newQuestion;$input[question]==]==true]
+$addContainer[error;ff0000]
+$addTextDisplay[❌ The new question could not be added because it is empty;error]
+
+$elseif[$and[$var[action]==newQuestion;$input[question]!=]==true]
+$var[questionStyle;$replaceText[$replaceText[$checkCondition[$inputValues[menuStyle;,]==];true;short;-1];false;$inputValues[menuStyle;,];-1]]
+$if[$jsonArrayCount[formQuestionD]>4]
+$addContainer[error;ff0000]
+$addTextDisplay[❌ The limit of questions was reached **5/5**;error]
+$stop
+$endif
+$jsonArrayAppendJSON[formQuestionD;{"question":"$input[question]","style":"$var[questionStyle]"}]
+$addContainer[success;00ff00]
+$addTextDisplay[✅ The question was added correctly;success]
+$endif
+
+$elseif[$var[configOption]==configdeptDelete]
+$if[$input[deleteDept]==true]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$splitText[4]]]
+
+$var[indexDept;$jsonArrayIndex[depts;$var[idDeptSystem]]]
+$jsonUnset[depts;$var[indexDept]]
+$setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;$splitText[4]]
+
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$getServerVar[ticketsManagerBytico.oficial;$guildID]]]
+
+$jsonArrayAppend[freeId;systemBytico.oficial]
+$jsonSetString[freeId;$sub[$jsonArrayCount[freeId];1];$var[idDeptSystem]]
+
+$setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;$getServerVar[ticketsManagerBytico.oficial;$guildID]]
+
+$setUserVar[ticketsManagerBytico.oficial;;$botID;$var[idDeptSystem]]
+
+$removeAllComponents[$messageID]
+$endif
+
+$endif $c[END IF VAR:configOption]
+
+$if[$var[configOption]!=configdeptDelete]
+$setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;$var[idDeptSystem]]
+$endif
+$stop
+$endif $c[FIN IF $checkContains[$var[configOption];configdept]==true]
+
+
+$c[============================]
+$c[ACTIVATION MESSAGE CONFIGURATION]
+$c[============================]
+
+
+$if[$var[configOption]==msgPanel]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idConfigG]]]
+
+$if[$jsonExists[msgPanel]==false]
+$jsonSetJSON[msgPanel;{"text":"","color":"","textMenu":"✉️ Abrir ticket"}]
+$endif
+
+$jsonSetString[msgPanel;text;$replaceText[$replaceText[$checkCondition[$input[text]!=];true;$input[text];-1];false;$json[msgPanel;text];-1]]
+
+$jsonSetString[msgPanel;color;$replaceText[$replaceText[$checkCondition[$input[color]!=];true;$input[color];-1];false;$json[msgPanel;color];-1]]
+$setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;$var[idConfigG]]
+
+$jsonSetString[msgPanel;textMenu;$replaceText[$replaceText[$checkCondition[$input[textMenu]!=];true;$input[textMenu];-1];false;$json[msgPanel;textMenu];-1]]
+$setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;$var[idConfigG]]
+
+$addContainer[success;00ff00]
+$addTextDisplay[🗒️ Panel message configured correctly;success]
+
+
+$c[============================]
+$c[TRANSCRIPTIONS CONFIGURATION]
+$c[============================]
+
+
+$elseif[$var[configOption]==transcription]
+$var[stateTranscription;$inputValues[tkmConfig-menuTranscription;,]]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idConfigG]]]
+$if[$and[$var[stateTranscription]==on;$input[botToken]!=]==true]
+$jsonSetString[transcription;$input[botToken]]
+$var[msg;
+-# Verify that the token is correct, if not, the system will not work]
+$else
+$jsonSetString[transcription;off]
+$var[msg;
+-# Deactivated automatically because the token is empty]
+$endif
+$setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;$var[idConfigG]]
+
+$addContainer[success;00ff00]
+$addTextDisplay[📖 Transcription configured correctly$var[msg];success]
+
+
+$c[============================]
+$c[GENERAL CONFIGURATION]
+$c[============================]
+
+
+$elseif[$var[configOption]==configG]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idConfigG]]]
+$if[$inputValues[tkmConfig-menuConfigG-categoryG;,]!=]
+$var[categoryId;$inputValues[tkmConfig-menuConfigG-categoryG;,]]
+$jsonSetString[categoryG;$var[categoryId]]
+$editChannelPerms[$var[categoryId];$guildID;+attachfiles;+readmessagehistory;+sendmessages;-readmessages]
+$endif
+
+$if[$inputValues[tkmConfig-menuConfigG-channelLogsG;,]!=]
+$var[channelId;$inputValues[tkmConfig-menuConfigG-channelLogsG;,]]
+$jsonSetString[channelLogsG;$var[channelId]]
+$endif
+
+$if[$input[nameTicket]!=]
+$jsonSetString[nameTicket;$input[nameTicket]]
+$endif
+$setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;$var[idConfigG]]
+$addContainer[success;00ff00]
+$addTextDisplay[🗃️ It has been configurando correctly;success]
+
+
+$c[============================]
+$c[ADMIN ROLE CONFIGURATION]
+$c[============================]
+
+
+$elseif[$var[configOption]==roleAdmin]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idConfigG]]]
+$if[$jsonExists[roleAdmin]==false]
+$jsonArray[roleAdmin]
+$endif
+
+$c[ADD ADMIN ROLE]
+$var[roleAdmin;$inputValues[tkmConfig-roleAdmin;,]]
+
+$if[$jsonArrayCount[roleAdmin]>4]
+$addContainer[error;ff0000]
+$addTextDisplay[❌ Maximum of admin roles reached **5/5**;error]
+$stop
+$endif
+$if[$jsonArrayIndex[roleAdmin;$var[roleAdmin]]!=-1]
+$addContainer[error;ff0000]
+$addTextDisplay[❌ The role <@&$var[roleAdmin]> is already configured;error]
+$stop
+$endif
+
+$if[$var[roleAdmin]!=]
+$jsonArrayAppend[roleAdmin;systemBytico.oficial]
+$jsonSetString[roleAdmin;$sub[$jsonArrayCount[roleAdmin];1];$var[roleAdmin]]
+$endif
+
+$c[REMOVE ADMIN ROLE]
+
+$if[$inputValues[tkmConfig-menuRoleAdminRemove;,]!=]
+$var[roleAdmin;$inputValues[tkmConfig-menuRoleAdminRemove;,]]
+$jsonUnset[roleAdmin;$jsonArrayIndex[roleAdmin;$var[roleAdmin]]]
+$endif
+$setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;$var[idConfigG]]
+$addContainer[success;00ff00]
+$addTextDisplay[👑 Roles configured correctly;success]
+
+
+$c[============================]
+$c[STAFF ROLE CONFIGURATION]
+$c[============================]
+
+
+$elseif[$var[configOption]==roleStaff]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idConfigG]]]
+$if[$jsonExists[roleStaff]==false]
+$jsonArray[roleStaff]
+$endif
+
+$c[ADD STAFF ROLE]
+$var[roleStaff;$inputValues[tkmConfig-roleStaff;,]]
+
+$if[$jsonArrayCount[roleStaff]>4]
+$addContainer[error;ff0000]
+$addTextDisplay[❌ Maximum of staff roles reached **5/5**;error]
+$stop
+$endif
+$if[$jsonArrayIndex[roleStaff;$var[roleStaff]]!=-1]
+$addContainer[error;ff0000]
+$addTextDisplay[❌ The role <@&$var[roleStaff]> is already configured;error]
+$stop
+$endif
+
+$if[$inputValues[tkmConfig-roleStaff;,]!=]
+$jsonArrayAppend[roleStaff;systemBytico.oficial]
+$jsonSetString[roleStaff;$sub[$jsonArrayCount[roleStaff];1];$var[roleStaff]]
+
+$try
+$editChannelPerms[$json[categoryG];$var[roleStaff];+readmessages]
+$catch
+$addContainer[error;ff0000]
+$addTextDisplay[❌ Category not configured;error]
+$stop
+$endtry
+$endif
+
+$c[REMOVE STAFF ROLE]
+
+$if[$inputValues[tkmConfig-menuRoleStaffRemove;,]!=]
+$var[roleStaff;$inputValues[tkmConfig-menuRoleStaffRemove;,]]
+$jsonUnset[roleStaff;$jsonArrayIndex[roleStaff;$var[roleStaff]]]
+
+$editChannelPerms[$json[categoryG];$var[roleStaff];-readmessages]
+$endif
+$setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;$var[idConfigG]]
+$addContainer[success;00ff00]
+$addTextDisplay[👔 Roles configured correctly;success]
+
+
+$c[============================]
+$c[TICKETS LIMIT CONFIGURATION]
+$c[============================]
+
+
+$elseif[$var[configOption]==limitTickets]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idPreferences]]]
+
+$if[$input[limitServer]!=]
+$jsonSetString[limitServer;$input[limitServer]]
+$endif
+
+$if[$input[limitUser]!=]
+$jsonSetString[limitUser;$input[limitUser]]
+$endif
+
+$if[$input[limitDept]!=]
+$jsonSetString[limitDept;$input[limitDept]]
+$endif
+$setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;$var[idPreferences]]
+$addContainer[success;00ff00]
+$addTextDisplay[🔒 Limit of tickets configured correctly;success]
+
+
+$c[============================]
+$c[RESPONSE MESSAGES CONFIGURATION]
+$c[============================]
+
+
+$elseif[$var[configOption]==msgG]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idMsgG]]]
+
+$if[$input[msReclaimTicket]!=]
+$jsonSetString[msReclaimTicket;$input[msReclaimTicket]]
+$endif
+
+$if[$input[msUnclaimTicket]!=]
+$jsonSetString[msUnclaimTicket;$input[msUnclaimTicket]]
+$endif
+
+$if[$input[msClosedTicket]!=]
+$jsonSetString[msClosedTicket;$input[msClosedTicket]]
+$endif
+
+$if[$input[msReviewAttention]!=]
+$jsonSetString[msReviewAttention;$input[msReviewAttention]]
+$endif
+$setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;$var[idMsgG]]
+$addContainer[success;00ff00]
+$addTextDisplay[📝 Answer messages configured correctly;success]
+
+
+$c[============================]
+$c[RESPONSE MESSAGES CONFIGURATION (PART 2)]
+$c[============================]
+
+
+$elseif[$var[configOption]==msgG2]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idMsgG]]]
+
+$if[$input[msOpenTicket]!=]
+$jsonSetString[msOpenTicket;$input[msOpenTicket]]
+$endif
+
+$if[$jsonExists[msBTicket]==false]
+$jsonSetJSON[msBTicket;{}]
+$endif
+
+$if[$input[msBTicket]!=]
+$jsonSetString[msBTicket;text;$input[msBTicket]]
+$endif
+
+$if[$input[msBColor]!=]
+$jsonSetString[msBTicket;color;$input[msBColor]]
+$endif
+
+$setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;$var[idMsgG]]
+$addContainer[success;00ff00]
+$addTextDisplay[📝 Answer messages configured correctly;success]
+
+
+$c[============================]
+$c[QUEUED TICKETS SYSTEM CONFIGURATION]
+$c[============================]
+
+
+$elseif[$var[configOption]==stCola]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idPreferences]]]
+
+$if[$inputValues[tkmConfig-menuSystemStCola;,]!=]
+$var[stateStCola;$inputValues[tkmConfig-menuSystemStCola;,]]
+$if[$jsonExists[stCola]==false]
+$jsonArray[stCola]
+$jsonArrayAppend[stCola;state]
+$jsonArrayAppend[stCola;30]
+$endif
+$if[$var[stateStCola]==on]
+$var[maxStCola;$replaceText[$replaceText[$checkCondition[$input[maxStCola]!=];true;$input[maxStCola];-1];false;30;-1]]
+$jsonSetString[stCola;0;on]
+$jsonSetString[stCola;1;$replaceText[$replaceText[$checkCondition[$var[maxStCola]<31];true;$var[maxStCola];-1];false;30;-1]]
+$if[$json[stCola;1]==]
+$jsonSetString[stCola;1;10]
+$endif
+$else
+$jsonSetString[stCola;0;off]
+$endif
+$endif
+$setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;$var[idPreferences]]
+$addContainer[success;00ff00]
+$addTextDisplay[📬 Queued tickets system configured correctly;success]
+
+
+$c[============================]
+$c[PREFERENCES CONFIGURATION]
+$c[============================]
+
+
+$elseif[$var[configOption]==preferences]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idPreferences]]]
+
+$if[$inputValues[tkmConfig-menuReasonClosedTicket;,]!=]
+$var[reasonClosedTicket;$inputValues[tkmConfig-menuReasonClosedTicket;,]]
+
+$jsonSetString[reasonClosedTicket;$var[reasonClosedTicket]]
+$endif
+
+$if[$inputValues[tkmConfig-menuReclaimTicket;,]!=]
+$var[reclaimTicket;$inputValues[tkmConfig-menuReclaimTicket;,]]
+
+$jsonSetString[reclaimTicket;$var[reclaimTicket]]
+$endif
+
+$if[$inputValues[tkmConfig-menuCanClosedTicket;,]!=]
+$var[canClosedTicket;$inputValues[tkmConfig-menuCanClosedTicket;,]]
+
+$jsonSetString[canClosedTicket;$var[canClosedTicket]]
+$endif
+$setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;$var[idPreferences]]
+$addContainer[success;00ff00]
+$addTextDisplay[⚙️ Preferences configured correctly;success]
+
+
+$c[============================]
+$c[FORM CONFIGURATION]
+$c[============================]
+
+
+$elseif[$var[configOption]==form]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idPreferences]]]
+
+$var[action;$inputValues[menuForm;,]]
+$textSplit[$var[action];-]
+$if[$var[action]==clearQuestions]
+$jsonArray[formQuestionG]
+$addContainer[success;00ff00]
+$addTextDisplay[✅ The form has been cleared correctly;success]
+
+$elseif[$and[$splitText[1]==editQuestion;$input[deleteQuestion]==true]==true]
+$jsonUnset[formQuestionG;$splitText[2]]
+$addContainer[success;00ff00]
+$addTextDisplay[🗑️ The selected question was deleted correctly;success]
+
+$elseif[$and[$splitText[1]==editQuestion;$input[question]==]==true]
+$addContainer[error;ff0000]
+$addTextDisplay[❌ The question could not be edited because it is empty;error]
+
+$elseif[$and[$splitText[1]==editQuestion;$input[question]!=]==true]
+$var[questionStyle;$replaceText[$replaceText[$checkCondition[$inputValues[menuStyle;,]==];true;short;-1];false;$inputValues[menuStyle;,];-1]]
+$jsonSetString[formQuestionG;$splitText[2];question;$input[question]]
+$jsonSetString[formQuestionG;$splitText[2];style;$var[questionStyle]]
+$addContainer[success;00ff00]
+$addTextDisplay[✏️ The question was edited correctly;success]
+
+$elseif[$and[$var[action]==newQuestion;$input[question]==]==true]
+$addContainer[error;ff0000]
+$addTextDisplay[❌ The new question could not be added because it is empty;error]
+
+$elseif[$and[$var[action]==newQuestion;$input[question]!=]==true]
+$if[$jsonArrayCount[formQuestionG]>4]
+$addContainer[error;ff0000]
+$addTextDisplay[❌ The limit of questions was reached **5/5**;error]
+$stop
+$endif
+$var[questionStyle;$replaceText[$replaceText[$checkCondition[$inputValues[menuStyle;,]==];true;short;-1];false;$inputValues[menuStyle;,];-1]]
+$jsonArrayAppendJSON[formQuestionG;{"question":"$input[question]","style":"$var[questionStyle]"}]
+$addContainer[success;00ff00]
+$addTextDisplay[✅ The question was added correctly;success]
+
+$endif
+$setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;$var[idPreferences]]
+
+$endif $c[final if principal]
