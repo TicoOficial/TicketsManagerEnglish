@@ -149,7 +149,7 @@ $addTextDisplay[**Server ticket systems: $var[systemsCount]/5**;tmV1AdmSystems-c
 
 $addTextDisplay[$trimSpace[$var[systems]];tmV1AdmSystems-createTicket]
 $addSeparator[true;small;tmV1AdmSystems-createTicket]
-$addTextDisplay[-# **Documentation:** [TicketsManager\](https://github.com/TicoOficial/TicketsManager);tmV1AdmSystems-createTicket]
+$addTextDisplay[-# **Documentation:** [TicketsManager\](https://github.com/TicoOficial/TicketsManagerEnglish);tmV1AdmSystems-createTicket]
 $addSeparator[true;small;tmV1AdmSystems-createTicket]
 
 $if[$var[systemsCount]>0]
