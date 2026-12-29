@@ -548,7 +548,7 @@ $var[nameTicket;$replaceText[$replaceText[$checkCondition[$json[nameTicket]!=];t
 
 $jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idDept]]]
 
-$var[normalizeNameTicket;$trimSpace[$toLowercase[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$var[nameTicket];{dept.icon};$json[deptIcon];-1];{dept.name};$json[deptName];-1];{ticket.number};$var[ticketsCountSystem];-1];{owner_ticket.name};$nickname;-1]; ;-;-1]]]]
+$var[normalizeNameTicket;$trimSpace[$toLowercase[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$var[nameTicket];{dept.icon};$json[deptIcon];-1];{dept.name};$json[deptName];-1];{ticket.number};$var[ticketsCountSystem];-1];{owner_ticket.nickname};$nickname;-1]; ;-;-1]]]]
 
 $var[nameTicketDefault;systembyticooficial]
 
