@@ -1,5 +1,5 @@
 $nomention
-$c[PREFIX: $onInteractionPrefix[tmV1AdmSystems] ]
+$c[PREFIX: $onInteractionPrefix[tmV1AdmSystems]]
 $onlyIf[$checkContains[$customID;$authorID]==true;]
 $textSplit[$customID;-]
 $if[$splitText[2]==btnCreateSystemTicket]
@@ -13,6 +13,25 @@ $if[$checkContains[$message;dataUpdate]==true]
 $var[dataUpdate;true]
 $endif
 $endif
+
+$if[$splitText[2]==btnTokenSystemTicket]
+$onlyIf[$botOwnerID==$authorID;]
+$newModal[tmV1AdmSystems-tokenSystemTicket-$authorID;Configure Token]
+$addTextDisplay[**🔑 Configure your bot token to enable the ticket and transcript system**]
+$addTextInput[botToken;short;Bot Token;;;yes;;KSJHHnininxs67678-skjwsn.hhHHBSWNIUnunuinuied;]
+$stop
+$elseif[$splitText[2]==tokenSystemTicket]
+$onlyIf[$botOwnerID==$authorID;]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;1000000000000000000]]
+$jsonSetString[botToken;$input[botToken]]
+$setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;1000000000000000000]
+$ephemeral
+$addContainer[token;00ff00]
+$addTextDisplay[✅ Token configured successfully;token]
+$stop
+$endif
+
+
 
 $c[============================]
 $c[DYNAMIC ID CONTROLLER FOR THE TICKET SYSTEM]
@@ -552,13 +571,16 @@ $addLabel[labelColor;Color of the message;]
 $addColorPicker[color;labelColor;no;$json[msgPanel;color]]
 $addTextInput[textMenu;short;Text in the menu;1;50;no;$json[msgPanel;textMenu];Ex: ✉️ Open ticket;💡: It is the text that appears to open the ticket options menu]
 $elseif[$message==transcription]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;1000000000000000000]]
+$if[$json[botToken]==]
+$addTextDisplay[**⛔ This system is disabled.**]
+$stop
+$endif
 $addTextDisplay[**📖 Configuring the transcriptions**]
-$addLabel[tkmConfig-labelTranscription;📚 Activates or Deactivates transcriptions;💡: When activating the transcriptions remember to put the bot token]
+$addLabel[tkmConfig-labelTranscription;📚 Activates or Deactivates transcriptions;]
 $addStringSelect[tkmConfig-menuTranscription;Configure transcriptions;1;1;;tkmConfig-labelTranscription]
-$addStringSelectOption[Activate transcriptions;on;Remember to put the bot token when activating them;✅;;tkmConfig-menuTranscription]
+$addStringSelectOption[Activate transcriptions;on;;✅;;tkmConfig-menuTranscription]
 $addStringSelectOption[Deactivate transcriptions;off;;❌;;tkmConfig-menuTranscription]
-$addTextInput[botToken;short;🔑 Bot token;;;no;;Kwkwksngfpqtc-gauoooVbqVBALh.MLKHhaowieh;💡: Put the token only if you activate the transcriptions]
-
 $elseif[$message==configG]
 $jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$json[configG]]]
 $addTextDisplay[**🗃️ Configuring the ticket category, logs channel and name of the tickets**]
