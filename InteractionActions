@@ -1,5 +1,5 @@
 $nomention
-$c[PREFIX: $onInteractionPrefix[tmAction] ]
+$c[PREFIX: $onInteractionPrefix[tmAction]]
 $responseMode[reply]
 $textSplit[$customID;-]
 $var[action;$splitText[2]]
@@ -228,9 +228,10 @@ $sendEmbedMessage[$var[idChannelLogs];;;;## 🗑️ Deleted Ticket
 **Date:** <t:$getTimestamp:F>;ff0000;;;;;;;;]
 $endtry
 
-$if[$var[transcription]!=off]
+$jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;1000000000000000000]]
+$if[$var[transcription]==on]
 $httpPost[https://akiomae.xyz/api/discord/transcript/;{
-  "bot_token": "$var[transcription]",
+  "bot_token": "$json[botToken]",
   "channelID": "$channelID",
   "guildID": "$guildID",
   "channels_ids": ["$var[idChannelLogs]", "$authorID"\]
