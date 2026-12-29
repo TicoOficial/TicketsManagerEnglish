@@ -1,5 +1,5 @@
 $nomention
-$c[PREFIX: $onInteractionPrefix[tkmConfig] ]
+$c[PREFIX: $onInteractionPrefix[tkmConfig]]
 $onlyIf[$checkContains[$customID;$authorID]==true;]
 $textSplit[$customID;-]
 $var[configOption;$splitText[3]]
@@ -339,15 +339,20 @@ $c[============================]
 
 $elseif[$var[configOption]==transcription]
 $var[stateTranscription;$inputValues[tkmConfig-menuTranscription;,]]
+$if[$var[stateTranscription]==]
+$addContainer[error;ff0000]
+$addTextDisplay[⛔ The system is disabled\; it cannot be configured.;error]
+$stop
+$endif
 $jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$var[idConfigG]]]
-$if[$and[$var[stateTranscription]==on;$input[botToken]!=]==true]
-$jsonSetString[transcription;$input[botToken]]
+$if[$var[stateTranscription]==on]
+$jsonSetString[transcription;on]
 $var[msg;
--# Verify that the token is correct, if not, the system will not work]
+-# System activated]
 $else
 $jsonSetString[transcription;off]
 $var[msg;
--# Deactivated automatically because the token is empty]
+-# System deactivated]
 $endif
 $setUserVar[ticketsManagerBytico.oficial;$jsonStringify;$botID;$var[idConfigG]]
 
