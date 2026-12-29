@@ -180,6 +180,7 @@ $if[$botOwnerID==$authorID]
 $addButtonCV2[tmV1AdmSystems-btnTokenSystemTicket-$authorID;Configure bot token;success;false;;tmV1AdmSystems-actionCreateTicket]
 $endif
 
+
 $c[============================]
 $c[TICKET SYSTEM ACTIVATION]
 $c[============================]
