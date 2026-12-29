@@ -450,6 +450,9 @@ $endif $c[END IF varSystemsCount]
 $addActionRow[tmV1AdmSystems-actionCreateTicket;tmV1AdmSystems-createTicket]
 $addButtonCV2[tmV1AdmSystems-btnCreateSystemTicket-$authorID;Create new system;secondary;false;; tmV1AdmSystems-actionCreateTicket]
 $addButtonCV2[tmV1AdmSystems-btnDeleteSystemTicket-$authorID;Delete System;danger;$if[$var[systemsCount]<1]true$elsefalse$endif;; tmV1AdmSystems-actionCreateTicket]
+$if[$botOwnerID==$authorID]
+$addButtonCV2[tmV1AdmSystems-btnTokenSystemTicket-$authorID;Configure bot token;success;false;;tmV1AdmSystems-actionCreateTicket]
+$endif
 
 $endif $c[END IF PRINCIPAL]
 
