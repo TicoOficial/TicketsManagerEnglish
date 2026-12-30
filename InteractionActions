@@ -1,5 +1,5 @@
 $nomention
-$c[PREFIX: $onInteractionPrefix[tmAction] ]
+$c[PREFIX: $onInteractionPrefix[tmAction]]
 $responseMode[reply]
 $textSplit[$customID;-]
 $var[action;$splitText[2]]
@@ -133,13 +133,13 @@ $jsonParse[$getUserVar[ticketsManagerBytico.oficial;$botID;$json[msgG]]]
 
 $var[text;$replaceText[$replaceText[$checkCondition[$json[msClosedTicket]!=];true;$json[msClosedTicket];-1];false;🔒 Ticket closed;-1]]
 $addContainer[closedTicket;ff0000]
-$addTextDisplay[$replaceText[$var[text];{owner_ticket.mention};<@$var[owner Ticket]>;-1];closedTicket]
+$addTextDisplay[$replaceText[$replaceText[$var[text];{owner_ticket.mention};<@$var[ownerTicket]>;-1];{author.mention};<@$authorID>;-1];closedTicket]
 $addActionRow[actionDeleteTicket;closedTicket]
 $addButtonCV2[tmAction-deleteTicket-bytico.oficial-$var[idSystem]-$var[idDept];Delete ticket;danger;false;🗑️;actionDeleteTicket]
 
 $addContainer[reviewAttention;6e00ff]
 $var[text;$replaceText[$replaceText[$checkCondition[$json[msReviewAttention]!=];true;$json[msReviewAttention];-1];false;🌟 Rate the attention received;-1]]
-$addTextDisplay[$replaceText[$var[text];{owner_ticket.mention};<@$var[owner Ticket]>;-1];reviewAttention]
+$addTextDisplay[$replaceText[$var[text];{owner_ticket.mention};<@$var[ownerTicket]>;-1];reviewAttention]
 $addActionRow[actionReviewAttention;reviewAttention]
 $addButtonCV2[tmAction-reviewAttention-good-$var[idSystem]-$var[idDept];Good;success;false;;actionReviewAttention]
 $addButtonCV2[tmAction-reviewAttention-regular-$var[idSystem]-$var[idDept];Regular;secondary;false;;actionReviewAttention]
