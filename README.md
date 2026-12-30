@@ -210,7 +210,7 @@ Dynamic tags available to customize embeds, channel names, and system responses.
 | `{ticket.number}` | Sequential ticket number |
 | `{dept.icon}` | Department icon |
 | `{dept.name}` | Department name |
-| `{owner_ticket.name}` | Name of the user who opened the ticket |
+| `{owner_ticket.nickname}` | Name of the user who opened the ticket |
 
 ### 4.3 📌 Form placeholders
 
